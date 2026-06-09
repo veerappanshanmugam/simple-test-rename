@@ -13,47 +13,49 @@ import json
 import csv
 import math
 import statistics
-from typing import List, Dict, Any, Optional
+from typing import Any
 from datetime import datetime, timedelta
+
+type HistoryEntry = dict[str, Any]
 
 
 class DataPoint:
     """Represents a single data point with value and timestamp."""
 
-    def __init__(self, value: float, timestamp: Optional[datetime] = None):
+    def __init__(self, value: float, timestamp: datetime | None = None) -> None:
         self.value = value
         self.timestamp = timestamp or datetime.now()
 
     def __repr__(self) -> str:
         return f"DataPoint(value={self.value}, timestamp={self.timestamp})"
 
-    def __lt__(self, other) -> bool:
+    def __lt__(self, other: 'DataPoint') -> bool:
         return self.value < other.value
 
 
 class DataSet:
     """A collection of data points with analysis capabilities."""
 
-    def __init__(self, name: str = "Unnamed Dataset"):
+    def __init__(self, name: str = "Unnamed Dataset") -> None:
         self.name = name
-        self.data_points: List[DataPoint] = []
-        self._cached_stats: Optional[Dict[str, float]] = None
+        self.data_points: list[DataPoint] = []
+        self._cached_stats: dict[str, float] | None = None
 
-    def add_data_point(self, value: float, timestamp: Optional[datetime] = None) -> None:
+    def add_data_point(self, value: float, timestamp: datetime | None = None) -> None:
         """Add a new data point to the dataset."""
         self.data_points.append(DataPoint(value, timestamp))
         self._cached_stats = None  # Invalidate cache
 
-    def add_multiple_values(self, values: List[float]) -> None:
+    def add_multiple_values(self, values: list[float]) -> None:
         """Add multiple values as data points."""
         for value in values:
             self.add_data_point(value)
 
-    def get_values(self) -> List[float]:
+    def get_values(self) -> list[float]:
         """Extract all values from data points."""
         return [dp.value for dp in self.data_points]
 
-    def calculate_statistics(self) -> Dict[str, float]:
+    def calculate_statistics(self) -> dict[str, float]:
         """Calculate comprehensive statistics for the dataset."""
         if not self.data_points:
             return {}
@@ -86,7 +88,7 @@ class DataSet:
         self._cached_stats = stats
         return stats
 
-    def detect_outliers(self, method: str = 'iqr') -> List[DataPoint]:
+    def detect_outliers(self, method: str = 'iqr') -> list[DataPoint]:
         """Detect outliers using specified method."""
         if method == 'iqr':
             return self._detect_outliers_iqr()
@@ -95,7 +97,7 @@ class DataSet:
         else:
             raise ValueError(f"Unknown outlier detection method: {method}")
 
-    def _detect_outliers_iqr(self) -> List[DataPoint]:
+    def _detect_outliers_iqr(self) -> list[DataPoint]:
         """Detect outliers using IQR method."""
         stats = self.calculate_statistics()
         if not stats:
@@ -109,14 +111,14 @@ class DataSet:
         return [dp for dp in self.data_points
                 if dp.value < lower_bound or dp.value > upper_bound]
 
-    def _detect_outliers_zscore(self, threshold: float = 2.0) -> List[DataPoint]:
+    def _detect_outliers_zscore(self, threshold: float = 2.0) -> list[DataPoint]:
         """Detect outliers using Z-score method."""
         stats = self.calculate_statistics()
         if not stats or stats['std_dev'] == 0:
             return []
 
         mean, std_dev = stats['mean'], stats['std_dev']
-        outliers = []
+        outliers: list[DataPoint] = []
 
         for dp in self.data_points:
             z_score = abs((dp.value - mean) / std_dev)
@@ -163,9 +165,9 @@ class DataSet:
 class DataAnalyzer:
     """Main analyzer class for managing multiple datasets."""
 
-    def __init__(self):
-        self.datasets: Dict[str, DataSet] = {}
-        self.analysis_history: List[Dict[str, Any]] = []
+    def __init__(self) -> None:
+        self.datasets: dict[str, DataSet] = {}
+        self.analysis_history: list[HistoryEntry] = []
 
     def add_dataset(self, name: str, dataset: DataSet) -> None:
         """Add a dataset to the analyzer."""
@@ -173,7 +175,7 @@ class DataAnalyzer:
         dataset.name = name
 
     def create_dataset_from_csv(self, name: str, filename: str,
-                               value_column: str, timestamp_column: Optional[str] = None) -> None:
+                               value_column: str, timestamp_column: str | None = None) -> None:
         """Create a dataset from CSV file."""
         dataset = DataSet(name)
 
@@ -232,7 +234,7 @@ class DataAnalyzer:
 
         self.add_dataset(name, dataset)
 
-    def compare_datasets(self, dataset1_name: str, dataset2_name: str) -> Dict[str, Any]:
+    def compare_datasets(self, dataset1_name: str, dataset2_name: str) -> dict[str, Any]:
         """Compare statistics between two datasets."""
         if dataset1_name not in self.datasets or dataset2_name not in self.datasets:
             raise ValueError("One or both datasets not found")
@@ -243,7 +245,7 @@ class DataAnalyzer:
         stats1 = ds1.calculate_statistics()
         stats2 = ds2.calculate_statistics()
 
-        comparison = {
+        comparison: dict[str, Any] = {
             'dataset1': dataset1_name,
             'dataset2': dataset2_name,
             'stats_comparison': {},
@@ -262,7 +264,7 @@ class DataAnalyzer:
 
         return comparison
 
-    def _calculate_correlation(self, ds1: DataSet, ds2: DataSet) -> Optional[float]:
+    def _calculate_correlation(self, ds1: DataSet, ds2: DataSet) -> float | None:
         """Calculate correlation coefficient between two datasets."""
         values1 = ds1.get_values()
         values2 = ds2.get_values()
@@ -277,7 +279,7 @@ class DataAnalyzer:
 
     def export_analysis_report(self, filename: str) -> None:
         """Export comprehensive analysis report to JSON file."""
-        report = {
+        report: dict[str, Any] = {
             'timestamp': datetime.now().isoformat(),
             'datasets': {},
             'analysis_history': self.analysis_history
@@ -325,7 +327,7 @@ class DataAnalyzer:
                 print("No data points")
 
 
-def main():
+def main() -> None:
     """Demonstration of the data analyzer functionality."""
     analyzer = DataAnalyzer()
 
@@ -354,7 +356,7 @@ class AdvancedStatistics:
     """Advanced statistical analysis functions."""
 
     @staticmethod
-    def calculate_skewness(values: List[float]) -> float:
+    def calculate_skewness(values: list[float]) -> float:
         """Calculate the skewness of a dataset."""
         if len(values) < 3:
             return 0.0
@@ -370,7 +372,7 @@ class AdvancedStatistics:
         return skewness
 
     @staticmethod
-    def calculate_kurtosis(values: List[float]) -> float:
+    def calculate_kurtosis(values: list[float]) -> float:
         """Calculate the kurtosis of a dataset."""
         if len(values) < 4:
             return 0.0
@@ -387,12 +389,12 @@ class AdvancedStatistics:
         return kurtosis
 
     @staticmethod
-    def moving_average(values: List[float], window_size: int) -> List[float]:
+    def moving_average(values: list[float], window_size: int) -> list[float]:
         """Calculate moving average with specified window size."""
         if window_size <= 0 or window_size > len(values):
             return values.copy()
 
-        moving_avg = []
+        moving_avg: list[float] = []
         for i in range(len(values) - window_size + 1):
             window = values[i:i + window_size]
             moving_avg.append(sum(window) / window_size)
@@ -400,7 +402,7 @@ class AdvancedStatistics:
         return moving_avg
 
     @staticmethod
-    def exponential_smoothing(values: List[float], alpha: float = 0.3) -> List[float]:
+    def exponential_smoothing(values: list[float], alpha: float = 0.3) -> list[float]:
         """Apply exponential smoothing to the data."""
         if not values or alpha <= 0 or alpha > 1:
             return values.copy()
@@ -417,7 +419,7 @@ class DataVisualizer:
     """Simple text-based data visualization tools."""
 
     @staticmethod
-    def create_histogram(values: List[float], bins: int = 10) -> None:
+    def create_histogram(values: list[float], bins: int = 10) -> None:
         """Create a simple text-based histogram."""
         if not values:
             print("No data to visualize")
@@ -445,7 +447,7 @@ class DataVisualizer:
             print(f"{bin_start:6.1f}-{bin_end:6.1f} |{bar:<50} ({bin_counts[i]})")
 
     @staticmethod
-    def create_box_plot_ascii(values: List[float]) -> None:
+    def create_box_plot_ascii(values: list[float]) -> None:
         """Create a simple ASCII box plot."""
         if not values:
             print("No data to visualize")
@@ -472,7 +474,7 @@ class DataVisualizer:
 class TimeSeriesAnalyzer:
     """Specialized analyzer for time series data."""
 
-    def __init__(self, dataset: DataSet):
+    def __init__(self, dataset: DataSet) -> None:
         self.dataset = dataset
 
     def detect_trend(self) -> str:
@@ -504,13 +506,13 @@ class TimeSeriesAnalyzer:
         else:
             return "stable"
 
-    def find_seasonal_patterns(self, period: int = 7) -> Dict[int, float]:
+    def find_seasonal_patterns(self, period: int = 7) -> dict[int, float]:
         """Find seasonal patterns with given period."""
         if len(self.dataset.data_points) < period:
             return {}
 
         # Group by position in period
-        period_groups = {}
+        period_groups: dict[int, list[float]] = {}
         for i, dp in enumerate(self.dataset.data_points):
             period_pos = i % period
             if period_pos not in period_groups:
@@ -518,19 +520,19 @@ class TimeSeriesAnalyzer:
             period_groups[period_pos].append(dp.value)
 
         # Calculate average for each position
-        period_averages = {}
+        period_averages: dict[int, float] = {}
         for pos, values in period_groups.items():
             period_averages[pos] = statistics.mean(values)
 
         return period_averages
 
-    def calculate_volatility(self, window_size: int = 30) -> List[float]:
+    def calculate_volatility(self, window_size: int = 30) -> list[float]:
         """Calculate rolling volatility."""
         values = self.dataset.get_values()
         if len(values) < window_size:
             return [statistics.stdev(values)] if len(values) > 1 else [0.0]
 
-        volatilities = []
+        volatilities: list[float] = []
         for i in range(len(values) - window_size + 1):
             window = values[i:i + window_size]
             volatility = statistics.stdev(window) if len(window) > 1 else 0.0
@@ -539,7 +541,7 @@ class TimeSeriesAnalyzer:
         return volatilities
 
 
-def run_comprehensive_analysis():
+def run_comprehensive_analysis() -> None:
     """Run a comprehensive analysis demonstration."""
     print("=" * 80)
     print("COMPREHENSIVE DATA ANALYSIS DEMONSTRATION")
