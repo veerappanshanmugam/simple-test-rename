@@ -54,7 +54,7 @@ ctest --test-dir build --output-on-failure
 A comprehensive data analysis and visualization toolkit with support for statistical analysis, outlier detection, time series analysis, and ASCII visualizations.
 
 ### Tech Stack
-- **Python**: 3.12+
+- **Python**: 3.14+
 - **Testing**: pytest 9.x
 - **Code Quality**: Ruff
 

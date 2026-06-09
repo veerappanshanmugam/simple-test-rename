@@ -1,8 +1,6 @@
 #include "calculator.h"
 
-#include <format>
-#include <iomanip>
-#include <iostream>
+#include <print>
 
 // ── Operations returning std::expected ───────────────────────────────
 
@@ -57,15 +55,15 @@ double Calculator::findMin(const std::vector<double>& numbers) {
 // ── History management ───────────────────────────────────────────────
 
 void Calculator::printHistory() const {
-    std::cout << "Calculation History:" << std::endl;
+    std::println("Calculation History:");
     for (size_t i = 0; i < history.size(); ++i) {
-        std::cout << i + 1 << ": " << std::fixed << std::setprecision(2) << history[i] << std::endl;
+        std::println("{}: {:.2f}", i + 1, history[i]);
     }
 }
 
 void Calculator::clearHistory() {
     history.clear();
-    std::cout << "History cleared." << std::endl;
+    std::println("History cleared.");
 }
 
 size_t Calculator::getHistorySize() const {
