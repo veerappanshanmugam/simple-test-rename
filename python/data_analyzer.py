@@ -118,7 +118,7 @@ class DataSet:
             return []
 
         mean, std_dev = stats['mean'], stats['std_dev']
-        outliers = []
+        outliers: list[DataPoint] = []
 
         for dp in self.data_points:
             z_score = abs((dp.value - mean) / std_dev)
@@ -279,7 +279,7 @@ class DataAnalyzer:
 
     def export_analysis_report(self, filename: str) -> None:
         """Export comprehensive analysis report to JSON file."""
-        report = {
+        report: dict[str, Any] = {
             'timestamp': datetime.now().isoformat(),
             'datasets': {},
             'analysis_history': self.analysis_history
@@ -394,7 +394,7 @@ class AdvancedStatistics:
         if window_size <= 0 or window_size > len(values):
             return values.copy()
 
-        moving_avg = []
+        moving_avg: list[float] = []
         for i in range(len(values) - window_size + 1):
             window = values[i:i + window_size]
             moving_avg.append(sum(window) / window_size)
@@ -532,7 +532,7 @@ class TimeSeriesAnalyzer:
         if len(values) < window_size:
             return [statistics.stdev(values)] if len(values) > 1 else [0.0]
 
-        volatilities = []
+        volatilities: list[float] = []
         for i in range(len(values) - window_size + 1):
             window = values[i:i + window_size]
             volatility = statistics.stdev(window) if len(window) > 1 else 0.0
