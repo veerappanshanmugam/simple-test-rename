@@ -9,4 +9,4 @@ PointerAlignment: Left
 SortIncludes: CaseSensitive
 SpaceAfterCStyleCast: false
 SpaceBeforeParens: ControlStatements
-Standard: c++23
+Standard: Latest
