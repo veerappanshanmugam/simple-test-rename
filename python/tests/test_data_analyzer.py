@@ -1,14 +1,10 @@
 """Tests for the DataAnalyzer class."""
 
-import csv
 import json
-import os
-from datetime import datetime
 
 import pytest
 
 from data_analyzer import DataAnalyzer, DataSet
-
 
 # ---------------------------------------------------------------------------
 # Fixtures

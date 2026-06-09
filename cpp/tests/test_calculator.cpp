@@ -1,13 +1,13 @@
-#include <gtest/gtest.h>
 #include "calculator.h"
+#include <gtest/gtest.h>
 
-#include <vector>
 #include <cmath>
 #include <limits>
+#include <vector>
 
 // ── Test fixture ────────────────────────────────────────────────────────
 class CalculatorTest : public ::testing::Test {
-protected:
+  protected:
     Calculator calc;
 };
 

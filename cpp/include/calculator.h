@@ -1,12 +1,12 @@
 #pragma once
 
-#include <vector>
-#include <string>
-#include <expected>
-#include <cmath>
-#include <ranges>
-#include <numeric>
 #include <algorithm>
+#include <cmath>
+#include <expected>
+#include <numeric>
+#include <ranges>
+#include <string>
+#include <vector>
 
 /**
  * Calculator - Modern C++23 calculator class
@@ -15,10 +15,10 @@
  * instance methods that record results to history.
  */
 class Calculator {
-private:
+  private:
     std::vector<double> history;
 
-public:
+  public:
     // ── Pure arithmetic (constexpr, static) ──────────────────────────
     static constexpr double add(double a, double b) { return a + b; }
     static constexpr double subtract(double a, double b) { return a - b; }

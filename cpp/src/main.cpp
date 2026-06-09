@@ -32,95 +32,95 @@ int main() {
         std::cin >> choice;
 
         switch (choice) {
-            case 1:
-                std::print("Enter two numbers: ");
-                std::cin >> a >> b;
-                std::println("Result: {}", calc.addToHistory(a, b));
-                break;
+        case 1:
+            std::print("Enter two numbers: ");
+            std::cin >> a >> b;
+            std::println("Result: {}", calc.addToHistory(a, b));
+            break;
 
-            case 2:
-                std::print("Enter two numbers: ");
-                std::cin >> a >> b;
-                std::println("Result: {}", calc.subtractToHistory(a, b));
-                break;
+        case 2:
+            std::print("Enter two numbers: ");
+            std::cin >> a >> b;
+            std::println("Result: {}", calc.subtractToHistory(a, b));
+            break;
 
-            case 3:
-                std::print("Enter two numbers: ");
-                std::cin >> a >> b;
-                std::println("Result: {}", calc.multiplyToHistory(a, b));
-                break;
+        case 3:
+            std::print("Enter two numbers: ");
+            std::cin >> a >> b;
+            std::println("Result: {}", calc.multiplyToHistory(a, b));
+            break;
 
-            case 4: {
-                std::print("Enter two numbers: ");
-                std::cin >> a >> b;
-                auto result = calc.divide(a, b);
-                if (result.has_value()) {
-                    std::println("Result: {}", result.value());
-                } else {
-                    std::println("Error: {}", result.error());
-                }
-                break;
+        case 4: {
+            std::print("Enter two numbers: ");
+            std::cin >> a >> b;
+            auto result = calc.divide(a, b);
+            if (result.has_value()) {
+                std::println("Result: {}", result.value());
+            } else {
+                std::println("Error: {}", result.error());
             }
+            break;
+        }
 
-            case 5:
-                std::print("Enter base and exponent: ");
-                std::cin >> a >> b;
-                std::println("Result: {}", calc.power(a, b));
-                break;
+        case 5:
+            std::print("Enter base and exponent: ");
+            std::cin >> a >> b;
+            std::println("Result: {}", calc.power(a, b));
+            break;
 
-            case 6: {
-                std::print("Enter number: ");
-                std::cin >> a;
-                auto result = calc.squareRoot(a);
-                if (result.has_value()) {
-                    std::println("Result: {}", result.value());
-                } else {
-                    std::println("Error: {}", result.error());
-                }
-                break;
+        case 6: {
+            std::print("Enter number: ");
+            std::cin >> a;
+            auto result = calc.squareRoot(a);
+            if (result.has_value()) {
+                std::println("Result: {}", result.value());
+            } else {
+                std::println("Error: {}", result.error());
             }
+            break;
+        }
 
-            case 7: {
-                int count;
-                std::print("How many numbers? ");
-                std::cin >> count;
-                std::vector<double> numbers(count);
-                std::print("Enter {} numbers: ", count);
-                for (int i = 0; i < count; ++i) {
-                    std::cin >> numbers[i];
-                }
-                std::println("Mean: {}", calc.calculateMean(numbers));
-                break;
+        case 7: {
+            int count;
+            std::print("How many numbers? ");
+            std::cin >> count;
+            std::vector<double> numbers(count);
+            std::print("Enter {} numbers: ", count);
+            for (int i = 0; i < count; ++i) {
+                std::cin >> numbers[i];
             }
+            std::println("Mean: {}", calc.calculateMean(numbers));
+            break;
+        }
 
-            case 8: {
-                int count;
-                std::print("How many numbers? ");
-                std::cin >> count;
-                std::vector<double> numbers(count);
-                std::print("Enter {} numbers: ", count);
-                for (int i = 0; i < count; ++i) {
-                    std::cin >> numbers[i];
-                }
-                std::println("Max: {}", calc.findMax(numbers));
-                std::println("Min: {}", calc.findMin(numbers));
-                break;
+        case 8: {
+            int count;
+            std::print("How many numbers? ");
+            std::cin >> count;
+            std::vector<double> numbers(count);
+            std::print("Enter {} numbers: ", count);
+            for (int i = 0; i < count; ++i) {
+                std::cin >> numbers[i];
             }
+            std::println("Max: {}", calc.findMax(numbers));
+            std::println("Min: {}", calc.findMin(numbers));
+            break;
+        }
 
-            case 9:
-                calc.printHistory();
-                break;
+        case 9:
+            calc.printHistory();
+            break;
 
-            case 10:
-                calc.clearHistory();
-                break;
+        case 10:
+            calc.clearHistory();
+            break;
 
-            case 0:
-                std::println("Thank you for using the calculator!");
-                break;
+        case 0:
+            std::println("Thank you for using the calculator!");
+            break;
 
-            default:
-                std::println("Invalid choice. Please try again.");
+        default:
+            std::println("Invalid choice. Please try again.");
         }
 
     } while (choice != 0);

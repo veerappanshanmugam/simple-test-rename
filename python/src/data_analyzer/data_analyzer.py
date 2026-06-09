@@ -7,7 +7,6 @@ import statistics
 from datetime import datetime, timedelta
 from typing import Any
 
-from .data_point import DataPoint
 from .data_set import DataSet
 
 

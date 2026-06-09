@@ -1,8 +1,8 @@
 #include "calculator.h"
 
 #include <format>
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 
 // ── Operations returning std::expected ───────────────────────────────
 
@@ -35,19 +35,22 @@ double Calculator::power(double base, double exponent) {
 // ── Statistical functions (std::ranges) ──────────────────────────────
 
 double Calculator::calculateMean(const std::vector<double>& numbers) {
-    if (numbers.empty()) return 0;
+    if (numbers.empty())
+        return 0;
 
     double sum = std::ranges::fold_left(numbers, 0.0, std::plus<>{});
     return sum / static_cast<double>(numbers.size());
 }
 
 double Calculator::findMax(const std::vector<double>& numbers) {
-    if (numbers.empty()) return 0;
+    if (numbers.empty())
+        return 0;
     return std::ranges::max(numbers);
 }
 
 double Calculator::findMin(const std::vector<double>& numbers) {
-    if (numbers.empty()) return 0;
+    if (numbers.empty())
+        return 0;
     return std::ranges::min(numbers);
 }
 
@@ -56,8 +59,7 @@ double Calculator::findMin(const std::vector<double>& numbers) {
 void Calculator::printHistory() const {
     std::cout << "Calculation History:" << std::endl;
     for (size_t i = 0; i < history.size(); ++i) {
-        std::cout << i + 1 << ": " << std::fixed << std::setprecision(2)
-                  << history[i] << std::endl;
+        std::cout << i + 1 << ": " << std::fixed << std::setprecision(2) << history[i] << std::endl;
     }
 }
 
